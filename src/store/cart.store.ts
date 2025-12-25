@@ -1,6 +1,15 @@
 import { StateCreator, create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
-import { ICartItem } from '../components/shared/CartItem';
+
+export interface ICartItem {
+  variantId: string;
+  productId: string;
+  name: string;
+  image: string;
+  color: string;
+  price: number;
+  quantity: number;
+}
 
 export interface CartState {
   items: ICartItem[];

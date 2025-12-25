@@ -23,7 +23,7 @@ export const RootLayout = () => {
 	}, [loadRates]);
 
 	return (
-		<div className='h-screen  flex flex-col font-montserrat'>
+		<div className='min-h-screen flex flex-col overflow-x-hidden'>
 			<Navbar />
 
 			{(pathname === '/') && <Banner />}

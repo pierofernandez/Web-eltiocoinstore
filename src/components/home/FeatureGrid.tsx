@@ -1,98 +1,81 @@
 import { FaHeart, FaComment, FaInstagram, FaTwitch } from "react-icons/fa";
-import { useState } from "react";
 
 export const FeatureGrid = () => {
-  const [isCardVisible, setIsCardVisible] = useState(false);
   return (
-    <section className=" px-4 sm:px-6 lg:px-8">
+    <section className="py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        {/* Instagram Posts Section */}
-        <div className="mt-8 relative">
-          {/* Botón de Twitch solo para tablet (derecha Rocío) */}
-          <div className="hidden sm:block lg:hidden absolute right-4 top-0 z-20">
-            <button
-              onClick={() => setIsCardVisible(!isCardVisible)}
-              className="w-12 h-12 flex items-center justify-center bg-purple-500 rounded-full shadow-lg transform hover:scale-110 transition-all duration-300 hover:bg-purple-600 group"
-            >
-              <FaTwitch className="text-white text-xl group-hover:scale-110 transition-transform duration-300" />
-            </button>
+
+        {/* Stream Team / Partners Section */}
+        <div className="mb-16">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-black text-white mb-4 font-orbitron">
+              STREAM <span className="text-gaming-primary">TEAM</span>
+            </h2>
+            <div className="w-24 h-1 bg-gaming-primary mx-auto rounded-sm"></div>
           </div>
 
-          {/* Card izquierda - Corbacho */}
-          <div
-            className={`hidden sm:block fixed left-4 z-10 transition-transform duration-500 ease-in-out
-                        ${isCardVisible ? "sm:top-16" : "sm:-top-full"} 
-                        lg:absolute lg:left-0 lg:top-0`}
-          >
-            <div className="bg-black/40 backdrop-blur-sm rounded-xl p-4 border border-pink-500/20 flex items-center gap-4 transform hover:scale-105 transition-transform duration-300">
-              <div className="relative">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-pink-600 to-yellow-500 rounded-full blur opacity-70"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {/* Card Corbacho */}
+            <div className="bg-gaming-card/50 backdrop-blur-sm border border-white/5 p-6 rounded-sm flex items-center gap-6 hover:border-gaming-primary/50 transition-all duration-300 group">
+              <div className="relative shrink-0">
+                <div className="absolute -inset-1 bg-gradient-to-r from-gaming-primary to-yellow-600 rounded-full blur opacity-20 group-hover:opacity-60 transition-opacity"></div>
                 <img
                   src="/img/corbacho22.webp"
                   alt="Corbacho"
-                  className="relative w-12 sm:w-14 lg:w-16 h-12 sm:h-14 lg:h-16 rounded-full object-cover border-2 border-pink-500"
+                  className="relative w-20 h-20 rounded-full object-cover border-2 border-gaming-primary/30 group-hover:border-gaming-primary transition-colors"
                 />
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs sm:text-sm text-pink-400 font-semibold bg-pink-500/10 px-2 py-0.5 rounded-full">
-                    Partner Oficial
-                  </span>
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-gaming-dark bg-gaming-primary px-2 py-0.5 rounded-sm text-xs font-bold font-orbitron uppercase">Partner Oficial</span>
                 </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="text-white font-semibold text-sm sm:text-base truncate">
-                    22corbacho
-                  </span>
-                  <FaTwitch className="text-pink-500 text-base sm:text-lg flex-shrink-0" />
-                </div>
+                <h3 className="text-xl font-bold text-white font-rajdhani mb-2">22corbacho</h3>
+                <a href="https://www.twitch.tv/22corbacho" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-400 hover:text-gaming-primary transition-colors text-sm font-medium">
+                  <FaTwitch />
+                  twitch.tv/22corbacho
+                </a>
               </div>
             </div>
-          </div>
 
-          {/* Card derecha - Rocío */}
-          <div
-            className={`hidden sm:block fixed right-4 z-10 transition-transform duration-500 ease-in-out
-                        ${isCardVisible ? "sm:top-16" : "sm:-top-full"} 
-                        lg:absolute lg:right-0 lg:top-0`}
-          >
-            <div className="bg-black/40 backdrop-blur-sm rounded-xl p-4 border border-purple-500/20 flex items-center gap-4 transform hover:scale-105 transition-transform duration-300">
-              <div className="relative">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full blur opacity-70"></div>
+            {/* Card Rocío */}
+            <div className="bg-gaming-card/50 backdrop-blur-sm border border-white/5 p-6 rounded-sm flex items-center gap-6 hover:border-gaming-primary/50 transition-all duration-300 group">
+              <div className="relative shrink-0">
+                <div className="absolute -inset-1 bg-gradient-to-r from-gaming-primary to-yellow-600 rounded-full blur opacity-20 group-hover:opacity-60 transition-opacity"></div>
                 <img
                   src="/img/rociovalentina.webp"
                   alt="Rocío Valentina"
-                  className="relative w-12 sm:w-14 lg:w-16 h-12 sm:h-14 lg:h-16 rounded-full object-cover border-2 border-purple-500"
+                  className="relative w-20 h-20 rounded-full object-cover border-2 border-gaming-primary/30 group-hover:border-gaming-primary transition-colors"
                 />
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs sm:text-sm text-purple-400 font-semibold bg-purple-500/10 px-2 py-0.5 rounded-full">
-                    Partner Oficial
-                  </span>
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-gaming-dark bg-gaming-primary px-2 py-0.5 rounded-sm text-xs font-bold font-orbitron uppercase">Partner Oficial</span>
                 </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="text-white font-semibold text-sm sm:text-base truncate">
-                    Rocío Valentina
-                  </span>
-                  <FaTwitch className="text-purple-500 text-base sm:text-lg flex-shrink-0" />
-                </div>
+                <h3 className="text-xl font-bold text-white font-rajdhani mb-2">Rocío Valentina</h3>
+                <a href="https://www.twitch.tv/rociovalentina" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-gray-400 hover:text-gaming-primary transition-colors text-sm font-medium">
+                  <FaTwitch />
+                  twitch.tv/rociovalentina
+                </a>
               </div>
             </div>
           </div>
+        </div>
 
+        {/* Instagram Posts Section */}
+        <div className="relative">
           {/* Cabecera */}
           <div className="text-center mb-12">
             <div className="flex items-center justify-center gap-2 mb-4">
-              <FaInstagram className="text-pink-500 text-2xl" />
-              <span className="text-pink-400 font-semibold">Últimas Publicaciones</span>
+              <FaInstagram className="text-gaming-primary text-2xl" />
+              <span className="text-gaming-primary font-bold font-orbitron tracking-wider">Últimas Publicaciones</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-black text-white mb-4 font-orbitron">
               Síguenos en{" "}
-              <span className="bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-gaming-primary to-gaming-accent bg-clip-text text-transparent">
                 Instagram
               </span>
             </h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto">
+            <p className="text-gray-400 max-w-2xl mx-auto font-rajdhani text-lg">
               Mantente al día con nuestras últimas novedades, promociones y contenido exclusivo
             </p>
           </div>
@@ -100,24 +83,23 @@ export const FeatureGrid = () => {
           {/* Posts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Post Rocío */}
-            <div className="group relative bg-black/40 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10 group-hover:opacity-75 transition-opacity duration-300"></div>
+            <div className="group relative bg-gaming-card backdrop-blur-sm rounded-sm overflow-hidden border border-white/10 hover:border-gaming-primary transition-colors duration-300 shadow-lg hover:shadow-gaming-primary/10">
               <div className="relative aspect-square">
                 <img
                   src="/img/rocio.webp"
                   alt="Instagram Post 1"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-0 left-0 right-0 p-4 flex items-center justify-between text-white">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1">
-                        <FaHeart className="text-pink-500" />
-                        <span className="text-sm">11.0k</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between text-white">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-1.5">
+                        <FaHeart className="text-gaming-primary text-lg" />
+                        <span className="font-bold font-orbitron">11.0k</span>
                       </div>
-                      <div className="flex items-center gap-1">
-                        <FaComment className="text-blue-400" />
-                        <span className="text-sm">9,000</span>
+                      <div className="flex items-center gap-1.5">
+                        <FaComment className="text-white text-lg" />
+                        <span className="font-bold font-orbitron">9,000</span>
                       </div>
                     </div>
                   </div>
@@ -126,24 +108,23 @@ export const FeatureGrid = () => {
             </div>
 
             {/* Post Corbacho */}
-            <div className="group relative bg-black/40 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10 group-hover:opacity-75 transition-opacity duration-300"></div>
+            <div className="group relative bg-gaming-card backdrop-blur-sm rounded-sm overflow-hidden border border-white/10 hover:border-gaming-primary transition-colors duration-300 shadow-lg hover:shadow-gaming-primary/10">
               <div className="relative aspect-square">
                 <img
                   src="/img/corbacho.webp"
                   alt="Instagram Post 2"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-0 left-0 right-0 p-4 flex items-center justify-between text-white">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1">
-                        <FaHeart className="text-pink-500" />
-                        <span className="text-sm">1.1k</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between text-white">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-1.5">
+                        <FaHeart className="text-gaming-primary text-lg" />
+                        <span className="font-bold font-orbitron">1.1k</span>
                       </div>
-                      <div className="flex items-center gap-1">
-                        <FaComment className="text-blue-400" />
-                        <span className="text-sm">40</span>
+                      <div className="flex items-center gap-1.5">
+                        <FaComment className="text-white text-lg" />
+                        <span className="font-bold font-orbitron">40</span>
                       </div>
                     </div>
                   </div>
@@ -152,24 +133,23 @@ export const FeatureGrid = () => {
             </div>
 
             {/* Post Zeka */}
-            <div className="group relative bg-black/40 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10 group-hover:opacity-75 transition-opacity duration-300"></div>
+            <div className="group relative bg-gaming-card backdrop-blur-sm rounded-sm overflow-hidden border border-white/10 hover:border-gaming-primary transition-colors duration-300 shadow-lg hover:shadow-gaming-primary/10">
               <div className="relative aspect-square">
                 <img
                   src="/img/zekagamers.webp"
                   alt="Instagram Post 3"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-0 left-0 right-0 p-4 flex items-center justify-between text-white">
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-1">
-                        <FaHeart className="text-pink-500" />
-                        <span className="text-sm">1.0k</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-6 flex items-center justify-between text-white">
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-1.5">
+                        <FaHeart className="text-gaming-primary text-lg" />
+                        <span className="font-bold font-orbitron">1.0k</span>
                       </div>
-                      <div className="flex items-center gap-1">
-                        <FaComment className="text-blue-400" />
-                        <span className="text-sm">330</span>
+                      <div className="flex items-center gap-1.5">
+                        <FaComment className="text-white text-lg" />
+                        <span className="font-bold font-orbitron">330</span>
                       </div>
                     </div>
                   </div>
@@ -179,14 +159,14 @@ export const FeatureGrid = () => {
           </div>
 
           {/* Instagram Follow Button */}
-          <div className="mt-8 text-center">
+          <div className="mt-12 text-center">
             <a
               href="https://www.instagram.com/eltiocoins/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full text-white font-semibold hover:from-pink-600 hover:to-purple-600 transition-all duration-300 transform hover:scale-105"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gaming-primary rounded-sm text-gaming-dark font-black font-orbitron hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105 uppercase tracking-widest shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)]"
             >
-              <FaInstagram className="text-xl" />
+              <FaInstagram className="text-2xl" />
               <span>Seguir en Instagram</span>
             </a>
           </div>

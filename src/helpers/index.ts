@@ -32,10 +32,13 @@ export const formatPrice = (
 };
 
 // Función para preparar los productos 
-export const prepareProducts = (products: Product[]) => {
-	return products.map(product => {
+export const prepareProducts = (products: Product[] = []) => {
+	return (products || []).map(product => {
+		// Asegurarnos de que variants sea un array
+		const variants = product.variants || [];
+
 		// Agrupar las variantes por color
-		const colors = product.variants.reduce(
+		const colors = variants.reduce(
 			(acc: Color[], variant: VariantProduct) => {
 				const existingColor = acc.find(
 					item => item.color === variant.color
@@ -61,22 +64,24 @@ export const prepareProducts = (products: Product[]) => {
 			[]
 		);
 
-        // Obtener el precio más bajo de las variantes agrupadas
-		const price = Math.min(...colors.map(item => item.price));
+		// Obtener el precio más bajo de las variantes agrupadas (0 si no hay variantes)
+		const price = colors.length > 0
+			? Math.min(...colors.map(item => item.price))
+			: 0;
 
 		// Devolver el producto formateado
 		return {
 			...product,
 			price,
 			colors: colors.map(({ name, color }) => ({ name, color })),
-			variants: product.variants,
+			variants: variants,
 		};
 	});
 };
 
 //funcion para formatear fecha a fonrmato 3 de enero de 2025
 
-export const formatDateLong = (date: string) : string => {
+export const formatDateLong = (date: string): string => {
 	const dateObject = new Date(date);
 	return dateObject.toLocaleDateString('es-ES', {
 		year: 'numeric',
@@ -86,7 +91,7 @@ export const formatDateLong = (date: string) : string => {
 };
 
 //funcion para formatear la fecha a formato dd/mm/yyyy
-export const formatDate = (date: string) : string => {
+export const formatDate = (date: string): string => {
 	const dateObject = new Date(date);
 	return dateObject.toLocaleDateString('es-ES', {
 		year: 'numeric',
@@ -134,11 +139,11 @@ export const extractFilePath = (url: string) => {
 //funcion para traer las tasas de cambio desde exchangerate.host
 
 const fetchRates = async (base: string = 'USD') => {
-  // Usar una API gratuita que no requiere clave de acceso
-  const res = await fetch(`https://api.fxratesapi.com/latest?base=${base}`);
-  if (!res.ok) throw new Error("Error al traer tasas de cambio");
-  const data = await res.json();
-  return data.rates as Record<string, number>;
+	// Usar una API gratuita que no requiere clave de acceso
+	const res = await fetch(`https://api.fxratesapi.com/latest?base=${base}`);
+	if (!res.ok) throw new Error("Error al traer tasas de cambio");
+	const data = await res.json();
+	return data.rates as Record<string, number>;
 };
 export default fetchRates;
 

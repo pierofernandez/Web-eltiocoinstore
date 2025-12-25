@@ -24,7 +24,7 @@ export const NavigationButton = () => {
       ),
     },
     {
-      label: "Monedas",
+      label: "Juegos PS5",
       to: "/monedas",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -38,7 +38,7 @@ export const NavigationButton = () => {
       ),
     },
     {
-      label: "Fut Champs",
+      label: "Juegos PS4",
       to: "/futchampions",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -52,7 +52,7 @@ export const NavigationButton = () => {
       ),
     },
     {
-      label: "Rivals",
+      label: "Membresias",
       to: "/divisionrivals",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -75,9 +75,8 @@ export const NavigationButton = () => {
           <Link
             key={item.to}
             to={item.to}
-            className={`flex flex-col items-center text-[11px] transition-colors ${
-              active ? "text-green-400" : "text-white"
-            }`}
+            className={`flex flex-col items-center text-[11px] transition-colors ${active ? "text-green-400" : "text-white"
+              }`}
           >
             {item.icon}
             <span className="mt-1">{item.label}</span>

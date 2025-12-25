@@ -1,4 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Staatliches&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+	--gaming-primary: #FFD700;
+	/* Yellow */
+	--gaming-dark: #0a0a0a;
+	/* Black */
+	--gaming-card: #151515;
+	/* Dark Gray for cards */
+}
+
+.font-orbitron {
+	font-family: 'Orbitron', sans-serif;
+}
+
+.font-rajdhani {
+	font-family: 'Rajdhani', sans-serif;
+}
+
+.glass-effect {
+	background: rgba(21, 21, 21, 0.7);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.text-glow {
+	text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
 
 @tailwind base;
 @tailwind components;
@@ -6,31 +33,29 @@
 
 /* CLASES PERSONALIZADAS */
 .btn-paginated {
-	@apply border border-slate-700 rounded-md font-semibold text-xs py-1 px-3 hover:bg-slate-700 hover:text-white transition-all 
-    disabled:opacity-50 disabled:cursor-not-allowed disabled:border-slate-800 disabled:text-slate-800 disabled:hover:bg-white 
-    disabled:hover:text-slate-700;
+	@apply border border-slate-700 rounded-md font-semibold text-xs py-1 px-3 hover:bg-slate-700 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:border-slate-800 disabled:text-slate-800 disabled:hover:bg-white disabled:hover:text-slate-700;
 }
 
 body {
-    @apply bg-[#151616] text-white;
-  }
+	@apply bg-gaming-dark text-white font-rajdhani;
+}
 
 .btn-primary {
-	@apply bg-black text-white py-2 px-3 text-sm font-medium rounded-md;
+	@apply bg-gaming-primary text-gaming-dark py-2 px-4 text-sm font-bold font-orbitron rounded-sm hover:bg-yellow-400 transition-colors uppercase tracking-wider;
 }
 
 .btn-secondary-outline {
-	@apply border border-slate-400 text-slate-600 py-2 px-3 text-sm font-medium rounded-md;
+	@apply border border-gaming-primary/50 text-gaming-primary py-2 px-3 text-sm font-medium rounded-sm hover:bg-gaming-primary/10 transition-colors;
 }
 
 /* Para Chrome, Safari, Edge y Opera */
 input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button{
+input::-webkit-inner-spin-button {
 	-webkit-appearance: none;
 	margin: 0;
 }
 
 /* Para firefox */
-input[type=number]{
+input[type=number] {
 	-moz-appearance: textfield;
 }

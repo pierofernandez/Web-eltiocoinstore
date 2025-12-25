@@ -18,7 +18,7 @@ export const ClientLayout = () => {
 	useEffect(() => {
 		supabase.auth.onAuthStateChange(async (event, session) => {
 			if (event === 'SIGNED_OUT' || !session) {
-                navigate('/login', { replace: true });
+				navigate('/login', { replace: true });
 			}
 		});
 	}, [navigate]);
@@ -48,11 +48,11 @@ export const ClientLayout = () => {
 						className="flex items-center gap-1 hover:underline"
 					>
 						Dashboard
-						<HiOutlineExternalLink 
+						<HiOutlineExternalLink
 							size={16}
 							className="inline-block" />
 					</NavLink>
-				)};
+				)}
 
 				<button className='hover:underline' onClick={handleLogout}>
 					Cerrar sesión

@@ -1,6 +1,6 @@
 import { EditorContent, JSONContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import { Json } from '../../supabase/supabase';
+import { Json } from '../../supabase/types';
 
 interface Props {
 	content: JSONContent | Json;
@@ -23,7 +23,7 @@ export const ProductDescription = ({ content }: Props) => {
 			<h2 className='text-2xl font-bold text-center mb-8 underline'>
 				Descripción
 			</h2>
-			<EditorContent  editor={editor} />
+			<EditorContent editor={editor} />
 		</div>
 	);
 };

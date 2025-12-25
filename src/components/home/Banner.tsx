@@ -6,8 +6,8 @@ export const Banner = () => {
 	const [currentImage, setCurrentImage] = useState(0);
 
 	// Imágenes responsive: móvil y desktop
-	const mobileImages = ['/img/sliders/slider1mobile.webp', '/img/sliders/slider2mobile.webp', '/img/sliders/slider3mobile.webp'];
-	const desktopImages = ['/img/sliders/slider1.webp', '/img/sliders/slider2.webp', '/img/sliders/slider3.webp'];
+	const mobileImages = ['/img/sliders/imagenpruebamobile1.webp', '/img/sliders/imagenpruebamobile2.webp', '/img/sliders/imagenpruebamobile3.webp'];
+	const desktopImages = ['/img/sliders/imagenprueba1.png', '/img/sliders/imagenprueba2.png', '/img/sliders/imagenprueba3.png'];
 
 	useEffect(() => {
 		Aos.init({ duration: 1000 });
@@ -16,19 +16,19 @@ export const Banner = () => {
 	useEffect(() => {
 		const interval = setInterval(() => {
 			setCurrentImage((prev) => (prev + 1) % mobileImages.length);
-		}, 5000); // Cambia imagen cada 5 segundos
+		}, 100000); // Cambia imagen cada 5 segundos
 
 		return () => clearInterval(interval);
 	}, [mobileImages.length]);
 
 	return (
-		<div className='relative text-white overflow-hidden min-h-[340px] md:min-h-[650px] lg:min-h-[550px] bg-gradient-to-b from-black/70  '>
+		<div className='relative text-white overflow-hidden aspect-[4/5] sm:aspect-auto sm:min-h-[340px] md:min-h-[500px] lg:h-[600px] bg-gradient-to-b from-black/70'>
 			{/* IMAGENES DE FONDO - MOBILE/TABLET */}
 			{mobileImages.map((image, index) => (
 				<div
 					key={`mobile-${index}`}
 					className={`absolute inset-0 h-full transition-opacity duration-1000 ease-in-out lg:hidden ${index === currentImage ? 'opacity-100' : 'opacity-0'
-						} bg-contain bg-center bg-no-repeat md:bg-cover`}
+						} bg-cover bg-center bg-no-repeat`}
 					style={{ backgroundImage: `url(${image})` }}
 				/>
 			))}

@@ -30,7 +30,7 @@ export const CurrencySelector = () => {
   return (
     <div className="relative">
       {/* Visual del selector (responsive) */}
-      <div className="flex items-center gap-2 bg-zinc-800 border border-zinc-600 hover:border-green-400 text-white rounded-md px-2 py-1 cursor-pointer min-w-[78px] sm:min-w-[120px] md:min-w-[160px] transition">
+      <div className="flex items-center gap-2 bg-gaming-card border border-white/10 hover:border-gaming-primary text-white rounded-sm px-2 py-1 cursor-pointer min-w-[78px] sm:min-w-[120px] md:min-w-[160px] transition group">
         <img
           src={current.flagSrc}
           alt={current.name}
@@ -38,7 +38,7 @@ export const CurrencySelector = () => {
           loading="lazy"
         />
         {/* En móviles: código; en sm+: código + nombre */}
-        <span className="text-xs sm:text-sm font-semibold leading-none">
+        <span className="text-xs sm:text-sm font-bold leading-none font-orbitron group-hover:text-gaming-primary transition-colors">
           {current.code}
           <span className="hidden sm:inline"> · {current.name}</span>
         </span>

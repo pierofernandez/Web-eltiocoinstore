@@ -1,4 +1,4 @@
-import { Json } from '../../supabase/supabase';
+import { Database } from '../../supabase/types';
 import { JSONContent } from '@tiptap/react';
 
 
@@ -8,42 +8,20 @@ export interface Color {
 	price: number;
 }
 
-export interface VariantProduct {
-	id: string;
-	stock: number;
-	price: number;
-	color: string;
-	color_name: string;
-}
+type VariantRow = Database['public']['Tables']['variants']['Row'];
+export interface VariantProduct extends VariantRow { }
 
-export interface Product {
-	id: string;
-	name: string;
-	category: string;
-	platform: string;
-	slug: string;
-	features: string[];
-	description: Json;
-	images: string[];
-	created_at: string;
+type ProductRow = Database['public']['Tables']['products']['Row'];
+export interface Product extends ProductRow {
 	variants: VariantProduct[];
 }
 
-export interface PreparedProducts {
-	id: string;
-	name: string;
-	platform: string;
-	slug: string;
-	features: string[];
-	description: Json;
-	images: string[];
-	created_at: string;
+export interface PreparedProducts extends Product {
 	price: number;
 	colors: {
 		name: string;
 		color: string;
 	}[];
-	variants: VariantProduct[];
 }
 
 export interface ProductInput {

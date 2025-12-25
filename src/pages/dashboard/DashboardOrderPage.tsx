@@ -13,9 +13,21 @@ export const DashboardOrderPage = () => {
 
 	const { id } = useParams<{ id: string }>();
 
-	const { data: order, isLoading } = useOrderAdmin(Number(id));
+	const { data: order, isLoading, isError } = useOrderAdmin(Number(id));
 
-	if (isLoading || !order) return <Loader />;
+	if (isLoading) return <Loader />;
+
+	if (isError || !order) return (
+		<div className="flex flex-col items-center justify-center min-h-[400px] gap-4">
+			<h2 className="text-xl font-bold">Error al cargar la orden</h2>
+			<button
+				onClick={() => navigate(-1)}
+				className="text-blue-500 hover:underline"
+			>
+				Volver atrás
+			</button>
+		</div>
+	);
 
 	return (
 		<div className='text-black'>
@@ -30,10 +42,23 @@ export const DashboardOrderPage = () => {
 
 				<div className='flex flex-col items-center gap-1.5'>
 					<h1 className='text-3xl font-bold'>Pedido #{id}</h1>
-					<p className='text-sm'> FECHA</p>
+					<p className='text-sm text-slate-500 uppercase tracking-widest font-bold'>
+						{order.create_at ? new Date(order.create_at).toLocaleDateString() : 'SIN FECHA'}
+					</p>
 				</div>
-				<div />
-				<div />
+
+				<div className="flex items-center gap-4">
+					{order.paymentScreenshot && (
+						<a
+							href={order.paymentScreenshot}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="bg-gaming-primary/10 text-gaming-primary border border-gaming-primary/20 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-gaming-primary hover:text-white transition-all shadow-[0_0_15px_rgba(112,244,104,0.1)]"
+						>
+							Ver Comprobante
+						</a>
+					)}
+				</div>
 			</div>
 
 			<div className='flex flex-col mt-10 mb-5 gap-10'>

@@ -14,64 +14,59 @@ export const TableOrders = ({ orders }: Props) => {
 	const { currency, rates, baseCurrency } = useCurrencyStore();
 
 	return (
-		<div className='relative w-full h-full bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 rounded-2xl p-1 shadow-xl'>
-			<div className='bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200/50 dark:border-slate-700/50 overflow-hidden backdrop-blur-sm'>
-				{/* Vista Desktop - Tabla */}
+		<div className='w-full font-montserrat'>
+			<div className='bg-white/[0.02] border border-white/5 rounded-[32px] overflow-hidden backdrop-blur-xl shadow-2xl'>
+				{/* Desktop View - Minimalist Table */}
 				<div className='hidden md:block overflow-x-auto'>
-					<table className='text-sm w-full caption-bottom min-w-[600px]'>
-						<thead className='bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-slate-700 dark:to-slate-600 border-b border-slate-200 dark:border-slate-600'>
-							<tr className='text-sm font-semibold'>
+					<table className='w-full text-left border-collapse'>
+						<thead>
+							<tr className='border-b border-white/5'>
 								{tableHeaders.map((header, index) => (
-									<th key={index} className='h-14 px-6 text-left text-slate-700 dark:text-slate-200 uppercase tracking-wider text-xs'>
-										<div className='flex items-center space-x-2'>
-											<span>{header}</span>
-											<div className='w-1 h-1 bg-indigo-400 rounded-full opacity-60'></div>
-										</div>
+									<th key={index} className='px-4 sm:px-8 py-6 text-[9px] sm:text-[10px] font-black text-gray-500 uppercase tracking-[0.3em]'>
+										{header}
 									</th>
 								))}
+								<th className='px-4 sm:px-8 py-6 text-[9px] sm:text-[10px] font-black text-gray-500 uppercase tracking-[0.3em] text-right'>
+									Acción
+								</th>
 							</tr>
 						</thead>
 
-						<tbody className='divide-y divide-slate-100 dark:divide-slate-700'>
+						<tbody className='divide-y divide-white/[0.03]'>
 							{orders.map((order) => (
 								<tr
 									key={order.id}
-									className='group cursor-pointer hover:bg-gradient-to-r hover:from-indigo-50/50 hover:to-purple-50/50 dark:hover:from-slate-700/30 dark:hover:to-slate-600/30 transition-all duration-300 ease-in-out transform hover:scale-[1.01] hover:shadow-md'
+									className='group cursor-pointer hover:bg-white/[0.02] transition-all duration-300'
 									onClick={() => navigate(`/account/pedidos/${order.id}`)}
 								>
-									<td className='p-6 font-bold tracking-tight text-slate-900 dark:text-slate-100'>
-										<div className='flex items-center space-x-3'>
-											<div className='w-2 h-2 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full opacity-70 group-hover:opacity-100 transition-opacity'></div>
-											<span className='group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'>
-												#{order.id}
-											</span>
-										</div>
+									<td className='px-4 sm:px-8 py-6'>
+										<span className='font-black text-xs sm:text-sm text-gaming-primary tracking-tighter'>
+											#{order.id}
+										</span>
 									</td>
-									<td className='p-6 font-medium tracking-tight text-slate-600 dark:text-slate-300'>
-										<div className='flex flex-col'>
-											<span className='group-hover:text-slate-800 dark:group-hover:text-slate-100 transition-colors'>
-												{formatDateLong(order.created_at)}
-											</span>
-											<div className='w-8 h-0.5 bg-gradient-to-r from-indigo-200 to-purple-200 dark:from-slate-600 dark:to-slate-500 mt-1 opacity-0 group-hover:opacity-100 transition-all duration-300'></div>
-										</div>
+									<td className='px-4 sm:px-8 py-6'>
+										<span className='text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-tight'>
+											{formatDateLong(order.created_at)}
+										</span>
 									</td>
-									<td className='p-6 font-medium tracking-tight'>
-										<span className='inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-800 dark:from-emerald-900/30 dark:to-teal-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 group-hover:shadow-sm transition-shadow'>
-											<div className='w-1.5 h-1.5 bg-emerald-400 rounded-full mr-2 animate-pulse'></div>
+									<td className='px-4 sm:px-8 py-6'>
+										<span className='inline-flex items-center gap-2 px-2 sm:px-3 py-1 rounded-full bg-gaming-primary/10 border border-gaming-primary/20 text-[8px] sm:text-[9px] font-black text-gaming-primary uppercase tracking-widest'>
+											<span className='w-1 h-1 bg-gaming-primary rounded-full animate-pulse' />
 											{getStatus(order.status)}
 										</span>
 									</td>
-									<td className='p-6 font-bold tracking-tight text-slate-900 dark:text-slate-100'>
-										<div className='flex items-center justify-between'>
-											<span className='text-lg group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'>
-												{formatPrice(order.total_amount, currency, rates, baseCurrency)}
-											</span>
-											<div className='w-5 h-5 text-slate-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all duration-200'>
-												<svg viewBox="0 0 20 20" fill="currentColor">
-													<path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
-												</svg>
-											</div>
-										</div>
+									<td className='px-4 sm:px-8 py-6'>
+										<span className='text-xs sm:text-sm font-black text-white font-orbitron'>
+											{formatPrice(order.total_amount, currency, rates, baseCurrency)}
+										</span>
+									</td>
+									<td className='px-4 sm:px-8 py-6 text-right'>
+										<button className='text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-gray-500 group-hover:text-white transition-colors flex items-center gap-2 ml-auto'>
+											<span className='hidden sm:inline'>Detalles</span>
+											<svg className='w-3 h-3 transition-transform group-hover:translate-x-1' viewBox="0 0 20 20" fill="currentColor">
+												<path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
+											</svg>
+										</button>
 									</td>
 								</tr>
 							))}
@@ -79,47 +74,32 @@ export const TableOrders = ({ orders }: Props) => {
 					</table>
 				</div>
 
-				{/* Vista Mobile - Cards */}
-				<div className='md:hidden space-y-3 p-4'>
+				{/* Mobile View - Floating Cards */}
+				<div className='md:hidden p-4 space-y-4'>
 					{orders.map((order) => (
 						<div
 							key={order.id}
-							className='group cursor-pointer bg-gradient-to-r from-white to-slate-50 dark:from-slate-700 dark:to-slate-600 rounded-xl p-4 border border-slate-200 dark:border-slate-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300'
+							className='bg-white/[0.03] border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-colors active:scale-[0.98]'
 							onClick={() => navigate(`/account/pedidos/${order.id}`)}
 						>
-							<div className='flex items-center justify-between mb-3'>
-								<div className='flex items-center space-x-2'>
-									<div className='w-2 h-2 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full'></div>
-									<span className='font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'>
-										#{order.id}
-									</span>
+							<div className='flex justify-between items-start mb-4'>
+								<div>
+									<span className='block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1'>ID DE PEDIDO</span>
+									<span className='text-base font-black text-gaming-primary tracking-tighter'>#{order.id}</span>
 								</div>
-								<div className='w-4 h-4 text-slate-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all duration-200'>
-									<svg viewBox="0 0 20 20" fill="currentColor">
-										<path fillRule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clipRule="evenodd" />
-									</svg>
-								</div>
+								<span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gaming-primary/10 border border-gaming-primary/20 text-[8px] font-black text-gaming-primary uppercase tracking-widest'>
+									{getStatus(order.status)}
+								</span>
 							</div>
-							
-							<div className='space-y-2'>
-								<div className='flex justify-between items-center'>
-									<span className='text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider'>Fecha</span>
-									<span className='text-sm font-medium text-slate-700 dark:text-slate-300'>
-										{formatDateLong(order.created_at)}
-									</span>
+
+							<div className='grid grid-cols-2 gap-4 border-t border-white/5 pt-4'>
+								<div>
+									<span className='block text-[9px] font-black text-gray-600 uppercase tracking-widest mb-1'>FECHA</span>
+									<span className='text-[10px] font-bold text-gray-300 uppercase'>{formatDateLong(order.created_at).split('de')[0]}</span>
 								</div>
-								
-								<div className='flex justify-between items-center'>
-									<span className='text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider'>Estado</span>
-									<span className='inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-800 dark:from-emerald-900/30 dark:to-teal-900/30 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'>
-										<div className='w-1 h-1 bg-emerald-400 rounded-full mr-1.5 animate-pulse'></div>
-										{getStatus(order.status)}
-									</span>
-								</div>
-								
-								<div className='flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-600'>
-									<span className='text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider'>Total</span>
-									<span className='text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors'>
+								<div className='text-right'>
+									<span className='block text-[9px] font-black text-gray-600 uppercase tracking-widest mb-1'>TOTAL</span>
+									<span className='text-sm font-black text-white font-orbitron'>
 										{formatPrice(order.total_amount, currency, rates, baseCurrency)}
 									</span>
 								</div>

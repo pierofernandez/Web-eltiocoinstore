@@ -1,15 +1,22 @@
 import { useState } from 'react';
-import { ContainerFilter } from '../components/products/ContainerFilter';
 import { prepareProducts } from '../helpers';
 import { useFilteredProducts } from '../hooks';
 import { Pagination } from '../components/shared/Pagination';
-import InformationCoins from '../components/home/InformationCoins';
-import Reviews from '../components/home/Reviews';
-import { CardProductCompact } from '../components/products/CardProductCompact';
+import { CardProduct } from '../components/products/CardProduct';
+import Aos from "aos";
+import 'aos/dist/aos.css';
+import { useEffect } from 'react';
 
 export const DivisionRivalsPage = () => {
+	useEffect(() => {
+		Aos.init({
+			duration: 800,
+			easing: 'ease-out-cubic',
+			once: true
+		});
+	}, []);
+
 	const [page, setPage] = useState(1);
-	const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
 
 	const {
 		data: products = [],
@@ -17,69 +24,73 @@ export const DivisionRivalsPage = () => {
 		totalProducts
 	} = useFilteredProducts({
 		page,
-		platforms: selectedPlatforms,
+		platforms: [],
+		category: 'membresias',
+		limit: 8,
 	});
 
-	// Filtramos solo los productos con name "Monedas" y los ordenamos por precio de menor a mayor
 	const preparedProducts = prepareProducts(products)
-		.filter(product => product.category === "divisionrivals")
 		.sort((a, b) => a.price - b.price);
 
 	return (
 		<>
-			{/* Contenedor único: filtros + productos + paginación */}
-			<div className="px-4 sm:px-6 lg:px-8 mb-8">
+			<div className="px-4 sm:px-6 lg:px-8 mb-12">
 				<div className="max-w-7xl mx-auto">
-					<div className=" rounded-xl shadow-md overflow-hidden">
-						
-						{/* Filtros */}
-						<div className="">
-							<ContainerFilter
-								setSelectedPlatforms={setSelectedPlatforms}
-								selectedPlatforms={selectedPlatforms}
-							/>
-						</div>
 
+					{/* Título de la página */}
+					<div className="text-center mb-12" data-aos="fade-down">
+						<span className="text-gaming-primary font-bold tracking-widest text-sm uppercase mb-3 block">Suscripciones Premium</span>
+						<h1 className="text-4xl md:text-6xl font-black text-white mb-4 font-orbitron">
+							Membresías <span className="text-gaming-primary">VIP</span>
+						</h1>
+						<div className="h-1.5 w-24 bg-gaming-primary mx-auto rounded-full shadow-[0_0_15px_rgba(112,244,104,0.5)]"></div>
+					</div>
+
+					<div className="overflow-hidden">
 						{/* Productos */}
 						{isLoading ? (
 							<div className="flex items-center justify-center h-[400px]">
-								<div className="animate-spin h-12 w-12 border-t-2 border-b-2 border-yellow-500"></div>
+								<div className="animate-spin h-12 w-12 border-t-2 border-b-2 border-gaming-primary"></div>
 							</div>
 						) : (
 							<div>
-								{preparedProducts.map((product, idx) => (
-									<div key={product.id}>
-										<CardProductCompact
-											img={product.images[0]}
-											name={product.name}
-											price={product.price}
-											slug={product.slug}
-											variants={product.variants}
-										/>
-										{/* Separador entre productos */}
-										{idx !== preparedProducts.length - 1 && (
-											<hr className="border-neutral-800 " />
-										)}
-									</div>
-								))}
-
-								
+								<div
+									className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+									data-aos="fade-up"
+								>
+									{preparedProducts.map((product, idx) => (
+										<div
+											key={product.id}
+											data-aos="fade-up"
+											data-aos-delay={idx * 50}
+										>
+											<CardProduct
+												img={product.images[0]}
+												name={product.name}
+												price={product.price}
+												slug={product.slug}
+												variants={product.variants}
+												colors={product.colors}
+											/>
+										</div>
+									))}
+								</div>
 							</div>
 						)}
 					</div>
+
 					{/* Paginación */}
-								<div className="p-4">
-									<Pagination
-										totalItems={totalProducts}
-										page={page}
-										setPage={setPage}
-									/>
-								</div>
+					{totalProducts > 8 && (
+						<div className="mt-12 flex justify-center">
+							<Pagination
+								totalItems={totalProducts}
+								page={page}
+								setPage={setPage}
+							/>
+						</div>
+					)}
 				</div>
 			</div>
-
-			<InformationCoins />
-			<Reviews />
 		</>
 	);
 };

@@ -11,6 +11,7 @@ export interface OrderInput {
 		price: number;
 	}[];
 	totalAmount: number;
+	paymentScreenshot?: string;
 }
 
 

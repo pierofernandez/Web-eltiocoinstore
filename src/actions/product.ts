@@ -26,34 +26,39 @@ export const getProducts = async (page: number) => {
 export const getFilteredProducts = async ({
 	page = 1,
 	platforms = [],
+	category = '',
+	limit = 8,
 }: {
 	page: number;
 	platforms: string[];
+	category?: string;
+	limit?: number;
 }) => {
-	const itemsPerPage = 50;
-	const from = (page - 1) * itemsPerPage;
-	const to = from + itemsPerPage - 1;
-
+	const from = (page - 1) * limit;
+	const to = from + limit - 1;
 
 	let query = supabase
 		.from('products')
-		.select('*, variants(*)', { count: 'exact' })
-		.order('created_at', { ascending: false })
-		.range(from, to);
+		.select('*, variants(*)', { count: 'exact' });
 
+	if (category) {
+		query = query.eq('category', category);
+	}
 
 	if (platforms.length > 0) {
 		query = query.in('platform', platforms);
 	}
 
-	const { data, error, count } = await query;
+	const { data, error, count } = await query
+		.order('created_at', { ascending: false })
+		.range(from, to);
 
 	if (error) {
-		console.log(error.message);
+		console.error("Error in getFilteredProducts:", error.message);
 		throw new Error(error.message);
 	}
 
-	return { data, count };
+	return { data: data || [], count: count || 0 };
 };
 
 export const getRecentProducts = async () => {
@@ -148,8 +153,8 @@ export const createProduct = async (productInput: ProductInput) => {
 				if (error) throw new Error(error.message);
 
 				const imageUrl = `${supabase.storage
-						.from('product-images')
-						.getPublicUrl(data.path).data.publicUrl
+					.from('product-images')
+					.getPublicUrl(data.path).data.publicUrl
 					}`;
 
 				return imageUrl;

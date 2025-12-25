@@ -11,16 +11,63 @@ export const createOrder = async (order: OrderInput) => {
 	}
 
 	const userId = data.user.id;
+	const userEmail = data.user.email || '';
+	const userFullName = data.user.user_metadata?.full_name || 'Usuario';
 
-	const { data: customer, error: errorCustomer } = await supabase
+	// 1. Asegurar que el usuario tenga un rol (por si acaso las RLS dependen de esto)
+	const { data: roleData } = await supabase
+		.from('user_roles')
+		.select('role')
+		.eq('user_id', userId)
+		.maybeSingle();
+
+	if (!roleData) {
+		await supabase.from('user_roles').insert({
+			user_id: userId,
+			role: 'customer',
+		});
+	}
+
+	// 2. Intentar obtener el cliente
+	let { data: customer, error: errorCustomer } = await supabase
 		.from('customers')
 		.select('id')
 		.eq('user_id', userId)
-		.single();
+		.maybeSingle();
 
 	if (errorCustomer) {
 		console.log(errorCustomer);
 		throw new Error(errorCustomer.message);
+	}
+
+	// 3. Si el cliente no existe, lo creamos
+	if (!customer) {
+		// Insertamos sin .select() para evitar problemas de RLS con el RETURNING clause
+		const { error: insertError } = await supabase
+			.from('customers')
+			.insert({
+				user_id: userId,
+				full_name: userFullName,
+				email: userEmail,
+				phone: null, // Incluimos campos opcionales por si la RLS los valida
+			});
+
+		if (insertError) {
+			console.log(insertError);
+			throw new Error('No se pudo crear el perfil de cliente. Por favor, contacta a soporte o revisa que tu perfil de usuario tenga un nombre.');
+		}
+
+		// Recuperamos el ID recién creado
+		const { data: retryCustomer, error: retryError } = await supabase
+			.from('customers')
+			.select('id')
+			.eq('user_id', userId)
+			.single();
+
+		if (retryError || !retryCustomer) {
+			throw new Error('No se pudo recuperar el ID del cliente generado.');
+		}
+		customer = retryCustomer;
 	}
 
 	const customerId = customer.id;
@@ -71,6 +118,7 @@ export const createOrder = async (order: OrderInput) => {
 			address_id: addressData.id,
 			total_amount: order.totalAmount,
 			status: 'Pending',
+			payment_screenshot: order.paymentScreenshot || null,
 		})
 		.select()
 		.single();
@@ -203,6 +251,7 @@ export const getOrderById = async (orderId: number) => {
 	}
 
 	return {
+		id: order.id,
 		customer: {
 			email: order?.customers?.email,
 			full_name: order.customers?.full_name,
@@ -210,6 +259,7 @@ export const getOrderById = async (orderId: number) => {
 		totalAmount: order.total_amount,
 		status: order.status,
 		create_at: order.created_at,
+		paymentScreenshot: order.payment_screenshot,
 		address: {
 			city: order.addresses?.city,
 			state: order.addresses?.state,
@@ -275,6 +325,7 @@ export const getOrderByIdAdmin = async (id: number) => {
 		throw new Error(error.message);
 	}
 	return {
+		id: order.id,
 		customer: {
 			email: order?.customers?.email,
 			full_name: order.customers?.full_name,
@@ -282,6 +333,7 @@ export const getOrderByIdAdmin = async (id: number) => {
 		totalAmount: order.total_amount,
 		status: order.status,
 		create_at: order.created_at,
+		paymentScreenshot: order.payment_screenshot,
 		address: {
 			city: order.addresses?.city,
 			state: order.addresses?.state,

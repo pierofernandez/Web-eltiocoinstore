@@ -1,211 +1,160 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useOrder } from '../hooks';
 import { Loader } from '../components/shared/Loader';
-import { IoChevronBack } from 'react-icons/io5';
 import { formatDateLong, formatPrice } from '../helpers';
 import { useCurrencyStore } from '../store/currency.store';
-
-const tableHeaders = ['Producto', 'Cantidad', 'Total'];
+import { motion } from 'framer-motion';
+import { LuPackage, LuCreditCard, LuMapPin, LuArrowLeft } from 'react-icons/lu';
 
 export const OrderUserPage = () => {
 	const { id } = useParams<{ id: string }>();
-
 	const { data: order, isLoading } = useOrder(Number(id!));
 	const { currency, rates, baseCurrency } = useCurrencyStore();
-
-	const navigate = useNavigate();
 
 	if (isLoading || !order) return <Loader />;
 
 	return (
-		<div className='min-h-screen from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-4 lg:p-8'>
-			<div className='max-w-6xl mx-auto space-y-8'>
-				{/* Header Section */}
-				<div className='rounded-2xl border-slate-200/50 dark:border-slate-700/50 p-6 lg:p-8'>
-					<div className='flex flex-col gap-6 md:flex-row md:items-center md:justify-between'>
-						<button
-							className='inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-slate-700 dark:to-slate-600 border border-indigo-200 dark:border-slate-600 rounded-xl text-sm font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:from-indigo-100 hover:to-purple-100 dark:hover:from-slate-600 dark:hover:to-slate-500 hover:shadow-lg transform hover:scale-105 transition-all duration-300'
-							onClick={() => navigate(-1)}
+		<div className='min-h-screen bg-[#0a0a0b] text-white font-montserrat selection:bg-gaming-primary/30 relative overflow-hidden'>
+			{/* Ambient background glow */}
+			<div className='fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gaming-primary/5 rounded-full blur-[120px] pointer-events-none' />
+
+			<main className='relative container mx-auto max-w-4xl px-6 py-12'>
+
+				{/* Back Button & Title */}
+				<div className='flex flex-col md:flex-row md:items-center justify-between mb-10 gap-6'>
+					<Link
+						to="/account/pedidos"
+						className='group inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 hover:text-white transition-colors'
+					>
+						<LuArrowLeft size={16} className='transition-transform group-hover:-translate-x-1' />
+						Volver a mis pedidos
+					</Link>
+
+					<div className='text-left md:text-right'>
+						<h1 className='text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-white leading-tight'>
+							Detalle de <span className='text-gaming-primary'>Pedido</span>
+						</h1>
+						<p className='text-[9px] sm:text-[10px] font-black text-gray-500 uppercase tracking-[0.3em] mt-1'>
+							Orden #{id} • {order.create_at ? formatDateLong(order.create_at).split('de')[0] : 'Reciente'}
+						</p>
+					</div>
+				</div>
+
+				<div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
+
+					{/* Left Column: Items */}
+					<div className='lg:col-span-2 space-y-6'>
+						<motion.div
+							initial={{ y: 20, opacity: 0 }}
+							animate={{ y: 0, opacity: 1 }}
+							className='bg-white/[0.02] border border-white/5 rounded-[32px] p-6 md:p-8'
 						>
-							<IoChevronBack size={18} />
-							Volver a los pedidos
-						</button>
-						
-						<div className='text-center space-y-2'>
-							<div className='flex items-center justify-center gap-3'>
-								<div className='w-3 h-3 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full animate-pulse'></div>
-								<h1 className='text-3xl lg:text-4xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 dark:from-slate-100 dark:to-slate-300 bg-clip-text text-transparent'>
-									Pedido #{id}
-								</h1>
-								<div className='w-3 h-3 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full animate-pulse'></div>
-							</div>
-							<p className='text-sm font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700 px-4 py-2 rounded-full'>
-								{formatDateLong(order.create_at)}
-							</p>
-						</div>
-						
-						<div className='md:w-[200px]'></div>
-					</div>
-				</div>
+							<h3 className='text-[10px] md:text-xs font-black text-gray-500 uppercase tracking-[0.2em] mb-8 flex items-center gap-2'>
+								<LuPackage size={14} /> Productos Comprados
+							</h3>
 
-				{/* Products Section */}
-				<div className='bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200/50 dark:border-slate-700/50 overflow-hidden'>
-					<div className='p-6 lg:p-8 border-b border-slate-200 dark:border-slate-700 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-slate-700 dark:to-slate-600'>
-						<h2 className='text-xl lg:text-2xl font-bold text-slate-800 dark:text-slate-100'>Productos del Pedido</h2>
-					</div>
-
-					{/* Desktop Table View */}
-					<div className='hidden lg:block overflow-x-auto'>
-						<table className='text-sm w-full'>
-							<thead className='bg-slate-50 dark:bg-slate-700/50 border-b border-slate-200 dark:border-slate-600'>
-								<tr>
-									{tableHeaders.map((header, index) => (
-										<th
-											key={index}
-											className='h-14 px-6 text-center uppercase tracking-wider text-slate-600 dark:text-slate-300 font-semibold text-xs'
-										>
-											<div className='flex items-center justify-center gap-2'>
-												<span>{header}</span>
-												<div className='w-1 h-1 bg-indigo-400 rounded-full opacity-60'></div>
+							<ul className='space-y-8'>
+								{order.orderItems.map((item, index) => (
+									<li key={index} className='flex items-center gap-4 md:gap-6 group'>
+										<div className='w-14 h-14 md:w-16 md:h-16 bg-black/40 rounded-2xl overflow-hidden border border-white/5 p-3 flex-shrink-0'>
+											<img
+												src={item.productImage || '/img/placeholder-gaming.png'}
+												alt={item.productName}
+												className='w-full h-full object-contain transition-transform group-hover:scale-110'
+											/>
+										</div>
+										<div className='flex-1 min-w-0'>
+											<div className='flex justify-between items-start gap-2'>
+												<span className='font-bold text-xs sm:text-sm text-white truncate uppercase tracking-tight'>{item.productName}</span>
+												<span className='text-xs sm:text-sm font-black text-white whitespace-nowrap'>
+													{formatPrice(item.price * item.quantity, currency, rates, baseCurrency)}
+												</span>
 											</div>
-										</th>
-									))}
-								</tr>
-							</thead>
-
-							<tbody className='divide-y divide-slate-100 dark:divide-slate-700'>
-								{order.orderItems.map((product, index) => (
-									<tr key={index} className='hover:bg-gradient-to-r hover:from-indigo-50/30 hover:to-purple-50/30 dark:hover:from-slate-700/30 dark:hover:to-slate-600/30 transition-all duration-300'>
-										<td className='p-6'>
-											<div className='flex gap-4 items-center'>
-												<div className='relative group'>
-													<img
-														src={product.productImage}
-														alt={product.productName}
-														className='h-20 w-20 object-contain rounded-xl border-2 border-slate-200 dark:border-slate-600 group-hover:shadow-lg transition-shadow duration-300'
-													/>
-													<div className='absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-												</div>
-												<div className='space-y-2'>
-													<h3 className='font-bold text-slate-800 dark:text-slate-100 text-base'>{product.productName}</h3>
-													<p className='text-sm font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 px-3 py-1 rounded-full inline-block'>
-														{formatPrice(product.price, currency, rates, baseCurrency)}
-													</p>
-												</div>
+											<div className='flex items-center gap-3 mt-1'>
+												<p className='text-[9px] sm:text-[10px] text-gray-500 uppercase tracking-widest font-bold'>Cant: {item.quantity}</p>
+												<span className='w-0.5 h-0.5 bg-white/10 rounded-full' />
+												<p className='text-[9px] sm:text-[10px] text-gaming-primary uppercase tracking-widest font-bold'>
+													{formatPrice(item.price, currency, rates, baseCurrency)}
+												</p>
 											</div>
-										</td>
-										<td className='p-6 text-center'>
-											<span className='inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-emerald-100 to-teal-100 dark:from-emerald-900/30 dark:to-teal-900/30 text-emerald-800 dark:text-emerald-300 font-bold rounded-full border-2 border-emerald-200 dark:border-emerald-800'>
-												{product.quantity}
-											</span>
-										</td>
-										<td className='p-6 text-center'>
-											<span className='text-lg font-bold text-slate-800 dark:text-slate-100'>
-												{formatPrice(product.price * product.quantity, currency, rates, baseCurrency)}
-											</span>
-										</td>
-									</tr>
+										</div>
+									</li>
 								))}
-							</tbody>
-						</table>
+							</ul>
+
+							<div className='mt-10 pt-8 border-t border-white/5 flex justify-between items-center'>
+								<span className='text-[9px] sm:text-[10px] font-black text-gray-500 uppercase tracking-[0.3em]'>Total del Pedido</span>
+								<span className='text-xl sm:text-2xl md:text-3xl font-black text-gaming-primary font-orbitron drop-shadow-[0_0_15px_rgba(112,244,104,0.2)]'>
+									{formatPrice(order.totalAmount, currency, rates, baseCurrency)}
+								</span>
+							</div>
+						</motion.div>
 					</div>
 
-					{/* Mobile Card View */}
-					<div className='lg:hidden space-y-4 p-4'>
-						{order.orderItems.map((product, index) => (
-							<div key={index} className='bg-gradient-to-r from-slate-50 to-slate-100/50 dark:from-slate-700 dark:to-slate-600 rounded-xl p-4 border border-slate-200 dark:border-slate-600 hover:shadow-lg transition-all duration-300'>
-								<div className='flex gap-4 items-start mb-4'>
-									<img
-										src={product.productImage}
-										alt={product.productName}
-										className='h-16 w-16 object-contain rounded-lg border border-slate-200 dark:border-slate-600'
-									/>
-									<div className='flex-1 space-y-1'>
-										<h3 className='font-bold text-slate-800 dark:text-slate-100 text-sm'>{product.productName}</h3>
-										<p className='text-xs font-semibold text-indigo-600 dark:text-indigo-400'>
-											{formatPrice(product.price, currency, rates, baseCurrency)}
-										</p>
-									</div>
+					{/* Right Column: Info Cards */}
+					<div className='space-y-6'>
+						{/* Status Card */}
+						<motion.div
+							initial={{ x: 20, opacity: 0 }}
+							animate={{ x: 0, opacity: 1 }}
+							transition={{ delay: 0.1 }}
+							className='bg-gaming-primary/5 border border-gaming-primary/20 rounded-3xl p-6 backdrop-blur-md'
+						>
+							<span className='text-[9px] font-black text-gaming-primary uppercase tracking-[0.3em] block mb-2'>Estado de Entrega</span>
+							<div className='flex items-center gap-3'>
+								<div className='w-2 h-2 bg-gaming-primary rounded-full animate-pulse' />
+								<span className='text-lg font-black text-white uppercase tracking-tight'>{order.status}</span>
+							</div>
+						</motion.div>
+
+						{/* Payment Info */}
+						<motion.div
+							initial={{ x: 20, opacity: 0 }}
+							animate={{ x: 0, opacity: 1 }}
+							transition={{ delay: 0.2 }}
+							className='bg-white/[0.02] border border-white/5 rounded-3xl p-6'
+						>
+							<div className='flex items-center gap-3 mb-4 text-gray-500'>
+								<LuCreditCard size={18} />
+								<span className='text-[10px] font-black uppercase tracking-widest'>Pago</span>
+							</div>
+							<p className='text-xs font-bold text-white uppercase tracking-tight mb-1'>
+								{order.paymentScreenshot ? 'Yape / Plin' : 'PayPal / Tarjeta'}
+							</p>
+							<p className='text-[11px] text-gray-500 uppercase truncate mb-4'>{order.customer.email}</p>
+
+							<div className='bg-white/[0.03] rounded-xl p-3 border border-white/5'>
+								<p className='text-[9px] text-gray-500 font-black uppercase mb-1 tracking-widest'>Subtotal</p>
+								<p className='text-sm font-black text-white'>{formatPrice(order.totalAmount, currency, rates, baseCurrency)}</p>
+							</div>
+						</motion.div>
+
+						{/* Shipping Info */}
+						<motion.div
+							initial={{ x: 20, opacity: 0 }}
+							animate={{ x: 0, opacity: 1 }}
+							transition={{ delay: 0.3 }}
+							className='bg-white/[0.02] border border-white/5 rounded-3xl p-6'
+						>
+							<div className='flex items-center gap-3 mb-4 text-gray-500'>
+								<LuMapPin size={18} />
+								<span className='text-[10px] font-black uppercase tracking-widest'>Ubicación</span>
+							</div>
+							<div className='space-y-4'>
+								<div>
+									<p className='text-xs font-bold text-white uppercase tracking-tight'>{order.address.city}, {order.address.country}</p>
+									<p className='text-[11px] text-gray-500 mt-0.5 uppercase'>{order.address.state}</p>
 								</div>
-								
-								<div className='flex justify-between items-center pt-3 border-t border-slate-200 dark:border-slate-600'>
-									<div className='flex items-center gap-2'>
-										<span className='text-xs font-medium text-slate-500 dark:text-slate-400 uppercase'>Cant:</span>
-										<span className='inline-flex items-center justify-center w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 font-bold rounded-full text-sm'>
-											{product.quantity}
-										</span>
-									</div>
-									<div className='text-right'>
-										<span className='text-xs font-medium text-slate-500 dark:text-slate-400 uppercase block'>Total</span>
-										<span className='font-bold text-slate-800 dark:text-slate-100'>
-											{formatPrice(product.price * product.quantity, currency, rates, baseCurrency)}
-										</span>
-									</div>
+								<div className='pt-4 border-t border-white/5'>
+									<p className='text-[10px] text-gray-500 font-bold uppercase tracking-widest leading-relaxed'>
+										{order.address.city} • {order.address.postalCode}
+									</p>
 								</div>
 							</div>
-						))}
+						</motion.div>
 					</div>
 				</div>
-
-				{/* Summary and Customer Info */}
-				<div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
-					{/* Order Summary */}
-					<div className='bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200/50 dark:border-slate-700/50 p-6 lg:p-8'>
-						<h2 className='text-xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2'>
-							<div className='w-2 h-2 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full'></div>
-							Resumen del Pedido
-						</h2>
-						
-						<div className='space-y-4'>
-							<div className='flex justify-between items-center p-4 bg-slate-50 dark:bg-slate-700 rounded-xl'>
-								<span className='font-medium text-slate-700 dark:text-slate-300'>Subtotal</span>
-								<span className='font-semibold text-slate-800 dark:text-slate-100'>{formatPrice(order.totalAmount, currency, rates, baseCurrency)}</span>
-							</div>
-							<div className='flex justify-between items-center p-4 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-xl border-2 border-indigo-200 dark:border-indigo-800'>
-								<span className='font-bold text-indigo-800 dark:text-indigo-300 text-lg'>Total</span>
-								<span className='font-bold text-indigo-800 dark:text-indigo-300 text-xl'>{formatPrice(order.totalAmount, currency, rates, baseCurrency)}</span>
-							</div>
-						</div>
-					</div>
-
-					{/* Customer Details */}
-					<div className='bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200/50 dark:border-slate-700/50 p-6 lg:p-8'>
-						<h2 className='text-xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center gap-2'>
-							<div className='w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full'></div>
-							Detalle del Cliente
-						</h2>
-
-						<div className='space-y-6'>
-							<div className='p-4 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800'>
-								<h3 className='font-semibold text-emerald-800 dark:text-emerald-300 text-sm uppercase tracking-wider mb-2'>Cliente</h3>
-								<p className='font-bold text-slate-800 dark:text-slate-100 text-lg'>{order.customer.full_name}</p>
-							</div>
-
-							<div className='p-4 bg-slate-50 dark:bg-slate-700 rounded-xl space-y-3'>
-								<h3 className='font-semibold text-slate-700 dark:text-slate-300 text-sm uppercase tracking-wider border-b border-slate-200 dark:border-slate-600 pb-2'>Dirección de Envío</h3>
-								<div className='space-y-1 text-slate-600 dark:text-slate-400'>
-									<p className='flex items-center gap-2'>
-										<span className='w-1.5 h-1.5 bg-slate-400 rounded-full'></span>
-										{order.address.city}
-									</p>
-									<p className='flex items-center gap-2'>
-										<span className='w-1.5 h-1.5 bg-slate-400 rounded-full'></span>
-										{order.address.state}
-									</p>
-									<p className='flex items-center gap-2'>
-										<span className='w-1.5 h-1.5 bg-slate-400 rounded-full'></span>
-										{order.address.postalCode}
-									</p>
-									<p className='flex items-center gap-2'>
-										<span className='w-1.5 h-1.5 bg-slate-400 rounded-full'></span>
-										{order.address.country}
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
+			</main>
 		</div>
 	);
 };

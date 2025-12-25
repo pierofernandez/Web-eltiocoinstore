@@ -26,7 +26,7 @@ export const Cookie = () => {
         </a>
         <button
           onClick={() => setMostrar(false)}
-          className="absolute top-2 right-2 text-white rounded-full px-3 py-1 text-sm shadow"
+          className="absolute top-2 right-2 bg-gaming-card text-white hover:text-gaming-primary border border-white/10 rounded-full w-8 h-8 flex items-center justify-center text-sm shadow transition-colors"
         >
           ✕
         </button>

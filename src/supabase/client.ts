@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { Database } from "./supabase";
+import { Database } from "./types";
 
 
 const subabaseUrl = import.meta.env.VITE_PROYECT_URL_SUPABASE;
