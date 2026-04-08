@@ -81,7 +81,8 @@ export const prepareProducts = (products: Product[] = []) => {
 
 //funcion para formatear fecha a fonrmato 3 de enero de 2025
 
-export const formatDateLong = (date: string): string => {
+export const formatDateLong = (date: string | null | undefined): string => {
+	if (!date) return '---';
 	const dateObject = new Date(date);
 	return dateObject.toLocaleDateString('es-ES', {
 		year: 'numeric',
@@ -91,7 +92,8 @@ export const formatDateLong = (date: string): string => {
 };
 
 //funcion para formatear la fecha a formato dd/mm/yyyy
-export const formatDate = (date: string): string => {
+export const formatDate = (date: string | null | undefined): string => {
+	if (!date) return '---';
 	const dateObject = new Date(date);
 	return dateObject.toLocaleDateString('es-ES', {
 		year: 'numeric',

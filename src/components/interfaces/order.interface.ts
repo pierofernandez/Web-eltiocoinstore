@@ -16,7 +16,7 @@ export interface OrderInput {
 
 
 export interface OrderItemSingle {
-	created_at: string;
+	created_at: string | null;
 	id: number;
 	status: string;
 	total_amount: number;
@@ -26,7 +26,7 @@ export interface OrderWithCustomer {
 	id: number;
 	status: string;
 	total_amount: number;
-	created_at: string;
+	created_at: string | null;
 	customers: {
 		full_name: string;
 		email: string;
